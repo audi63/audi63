@@ -56,3 +56,27 @@ Je suis ouvert aux collaborations et contributions sur des projets open source. 
 Merci de votre visite sur mon profil GitHub ! 🚀
 
 ###
+
+## Script PowerShell pour rafraîchir des URLs
+
+Le dépôt contient un script PowerShell utilitaire `scripts/refresh-urls.ps1`.
+Il supprime le cache WinINet/SSL ainsi que les certificats associés pour les URLs
+suivantes avant de les ouvrir dans votre navigateur par défaut :
+
+- http://cloud-vm/
+- http://traefik.local/
+- http://192.168.1.125/
+- http://cloud.jconcept.fr/
+
+### Utilisation
+
+1. Ouvrez une console PowerShell (éventuellement avec des droits administrateur si
+   vous souhaitez aussi purger les magasins de certificats `LocalMachine`).
+2. Exécutez le script :
+
+   ```powershell
+   .\scripts\refresh-urls.ps1
+   ```
+
+3. Ajoutez éventuellement l'option `-SkipBrowserLaunch` pour éviter l'ouverture
+   automatique des pages une fois le cache et les certificats supprimés.
